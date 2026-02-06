@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Search</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .google {
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #666;
+    margin-bottom: 30px;
+  }
+
+  input {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: 1px solid #dfe1e5;
+    outline: none;
+  }
+
+  input:focus {
+    box-shadow: 0 1px 6px rgba(32,33,36,.28);
+    border-color: transparent;
+  }
+
+  .tabs {
+    margin-top: 25px;
+  }
+
+  .tabs button {
+    background: none;
+    border: none;
+    font-size: 15px;
+    margin: 0 10px;
+    cursor: pointer;
+    color: #1a73e8;
+  }
+
+  .tabs button:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="google">
+  <h1>🔍 Media Search</h1>
+  <p>Search the web, videos, or music...</p>
+
+  <input type="text" id="q" placeholder="Search">
+
+  <div class="tabs">
+    <button onclick="search('web')">🌐 Web</button>
+    <button onclick="search('video')">🎥 Videos</button>
+    <button onclick="search('music')">🎵 Music</button>
+  </div>
+</div>
+
+<script>
+  function search(type) {
+    let q = document.getElementById("q").value;
+    if (!q) return;
+
+    if (type === "web") {
+      window.location.href = "https://www.google.com/search?q=" + q;
+    }
+    if (type === "video") {
+      window.location.href = "https://www.youtube.com/results?search_query=" + q;
+    }
+    if (type === "music") {
+      window.location.href = "https://music.youtube.com/search?q=" + q;
+    }
+  }
+
+  document.getElementById("q").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      search("web");
+    }
+  });
+</script>
+
+</body>
+</html>
